@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FacilityPro — Keep Every Building in Perfect Shape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #1a3a2a;
+  --green-mid: #2d5a3d;
+  --green-light: #3d7a52;
+  --lime: #a8d94a;
+  --lime-soft: #c5e87a;
+  --cream: #f8f4ed;
+  --cream-dark: #ede8df;
+  --brown: #8b7355;
+  --text: #1c1c1c;
+  --text-mid: #4a4a4a;
+  --text-light: #7a7a7a;
+  --white: #ffffff;
+  --border: #e0d9ce;
+  --border-dark: #c8bfb0;
+  --warning: #e8853a;
+  --danger: #d94a4a;
+  --info: #4a8fd9;
+  --surface: #f2ede4;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(248,244,237,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 68px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 20px; font-weight: 800; color: var(--green);
+  text-decoration: none; letter-spacing: -0.5px;
+}
+.nav-logo .dot { color: var(--lime); font-size: 28px; line-height: 1; }
+.nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+.nav-links a {
+  padding: 8px 16px; font-size: 13px; font-weight: 500;
+  color: var(--text-mid); text-decoration: none; border-radius: 6px;
+  transition: all 0.2s;
+}
+.nav-links a:hover { background: var(--cream-dark); color: var(--green); }
+.nav-links .nav-cta {
+  background: var(--green); color: var(--white) !important;
+  border-radius: 8px; font-weight: 700;
+}
+.nav-links .nav-cta:hover { background: var(--green-mid) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh; padding: 120px 48px 80px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  background: var(--green);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(168,217,74,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(168,217,74,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M0 0h1v40H0zm39 0h1v40h-1zM0 0v1h40V0zm0 39v1h40v-1z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-left { position: relative; z-index: 1; }
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(168,217,74,0.15); border: 1px solid rgba(168,217,74,0.3);
+  color: var(--lime); padding: 6px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+  text-transform: uppercase; margin-bottom: 28px;
+}
+.hero-pill::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--lime); animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+.hero h1 {
+  font-family: 'Lora', serif; font-weight: 600;
+  font-size: clamp(42px, 5vw, 64px); line-height: 1.1;
+  color: var(--white); letter-spacing: -1px; margin-bottom: 24px;
+}
+.hero h1 em { font-style: italic; color: var(--lime); }
+.hero-sub {
+  color: rgba(255,255,255,0.65); font-size: 16px; line-height: 1.75;
+  max-width: 460px; margin-bottom: 40px;
+}
+.hero-actions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.btn-lime {
+  background: var(--lime); color: var(--green);
+  padding: 14px 28px; border-radius: 8px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; font-weight: 800; cursor: pointer;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-lime:hover { background: var(--lime-soft); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,217,74,0.3); }
+.btn-outline-white {
+  background: transparent; color: rgba(255,255,255,0.8);
+  padding: 14px 28px; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-outline-white:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+.hero-trust {
+  display: flex; gap: 24px; margin-top: 48px; padding-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+.trust-item { display: flex; flex-direction: column; gap: 4px; }
+.trust-num {
+  font-family: 'Lora', serif; font-size: 26px; font-weight: 600;
+  color: var(--lime); line-height: 1;
+}
+.trust-label { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* HERO RIGHT — visual dashboard */
+.hero-right { position: relative; z-index: 1; }
+.hero-card {
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 28px; backdrop-filter: blur(10px);
+}
+.hc-title {
+  font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 20px;
+}
+.hc-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.hc-item:last-child { border-bottom: none; padding-bottom: 0; }
+.hc-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  flex-shrink: 0;
+}
+.hc-icon.green { background: rgba(168,217,74,0.15); }
+.hc-icon.orange { background: rgba(232,133,58,0.15); }
+.hc-icon.red { background: rgba(217,74,74,0.15); }
+.hc-icon.blue { background: rgba(74,143,217,0.15); }
+.hc-text { flex: 1; }
+.hc-name { font-size: 14px; font-weight: 600; color: var(--white); }
+.hc-sub { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+.hc-status {
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 100px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.status-ok { background: rgba(168,217,74,0.2); color: var(--lime); }
+.status-due { background: rgba(232,133,58,0.2); color: #e8853a; }
+.status-overdue { background: rgba(217,74,74,0.2); color: #e87a7a; }
+.hc-mini {
+  margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.mini-stat {
+  background: rgba(255,255,255,0.05); border-radius: 10px;
+  padding: 16px; text-align: center;
+}
+.mini-val { font-family: 'Lora', serif; font-size: 28px; color: var(--lime); font-weight: 600; }
+.mini-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+/* ── SHARED SECTION STYLES ── */
+.section { padding: 96px 48px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--green-light); margin-bottom: 14px;
+}
+.section-label::before {
+  content: ''; width: 20px; height: 2px; background: var(--lime); border-radius: 2px;
+}
+.section-title {
+  font-family: 'Lora', serif; font-weight: 600;
+  font-size: clamp(30px, 3.5vw, 46px); letter-spacing: -0.5px;
+  color: var(--green); line-height: 1.15; margin-bottom: 16px;
+}
+.section-title em { font-style: italic; color: var(--brown); }
+.section-sub { color: var(--text-mid); font-size: 16px; line-height: 1.7; max-width: 560px; }
+
+/* ── HOW IT WORKS ── */
+.how { background: var(--white); }
+.how-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2px; background: var(--border); margin-top: 56px;
+}
+.how-step {
+  background: var(--white); padding: 40px 32px;
+  position: relative; transition: background 0.2s;
+}
+.how-step:hover { background: var(--cream); }
+.step-num {
+  font-family: 'Lora', serif; font-size: 48px; font-weight: 600;
+  color: var(--cream-dark); line-height: 1; margin-bottom: 20px;
+}
+.step-icon { font-size: 32px; margin-bottom: 16px; }
+.step-title { font-size: 17px; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+.step-desc { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+
+/* ── GUIDE SECTION ── */
+.guide { background: var(--cream); }
+.facility-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 40px 0 48px;
+}
+.ftab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 20px; border-radius: 100px;
+  border: 1px solid var(--border-dark); background: transparent;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 600;
+  color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+}
+.ftab:hover { border-color: var(--green-light); color: var(--green); }
+.ftab.active { background: var(--green); color: var(--white); border-color: var(--green); }
+
+.guide-content { display: none; }
+.guide-content.active { display: block; }
+
+.guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+
+.maintenance-zones { display: flex; flex-direction: column; gap: 12px; }
+.zone-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px;
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: all 0.2s; cursor: pointer;
+}
+.zone-card:hover { border-color: var(--green-light); box-shadow: 0 4px 16px rgba(26,58,42,0.08); transform: translateY(-1px); }
+.zone-emoji { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+.zone-body {}
+.zone-name { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+.zone-desc { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+.zone-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.zone-tag {
+  font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.tag-weekly { background: #e8f5e9; color: #2e7d32; }
+.tag-monthly { background: #fff3e0; color: #e65100; }
+.tag-quarterly { background: #e3f2fd; color: #1565c0; }
+.tag-annual { background: #fce4ec; color: #c62828; }
+
+.checklist-panel {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px; position: sticky; top: 90px;
+}
+.cp-title { font-size: 16px; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+.cp-sub { font-size: 12px; color: var(--text-light); margin-bottom: 24px; }
+.checklist { display: flex; flex-direction: column; gap: 0; }
+.cl-section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-light); padding: 14px 0 8px; border-top: 1px solid var(--border);
+  margin-top: 8px;
+}
+.cl-section-title:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+.cl-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+  cursor: pointer; transition: opacity 0.2s;
+}
+.cl-item:last-child { border-bottom: none; }
+.cl-check {
+  width: 20px; height: 20px; border-radius: 5px;
+  border: 2px solid var(--border-dark); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; margin-top: 1px;
+}
+.cl-item.checked .cl-check { background: var(--green); border-color: var(--green); }
+.cl-item.checked .cl-check::after { content: '✓'; color: #fff; font-size: 11px; font-weight: 800; }
+.cl-item.checked .cl-text { text-decoration: line-through; opacity: 0.5; }
+.cl-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+.cl-freq {
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  margin-left: auto; flex-shrink: 0; letter-spacing: 0.04em; margin-top: 2px;
+}
+.progress-bar-wrap { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+.pb-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: var(--text-mid); margin-bottom: 8px; }
+.pb { height: 8px; background: var(--cream-dark); border-radius: 100px; overflow: hidden; }
+.pb-fill { height: 100%; background: var(--green); border-radius: 100px; transition: width 0.5s ease; }
+.pb-note { font-size: 11px; color: var(--text-light); margin-top: 6px; }
+
+/* ── FREQUENCY GUIDE ── */
+.freq-section { background: var(--green); }
+.freq-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 56px; }
+.freq-card {
+  border-radius: 16px; padding: 32px 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.freq-card.weekly { background: rgba(168,217,74,0.12); }
+.freq-card.monthly { background: rgba(232,133,58,0.12); }
+.freq-card.quarterly { background: rgba(74,143,217,0.12); }
+.freq-card.annual { background: rgba(217,74,74,0.12); }
+.freq-head { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+.freq-icon { font-size: 28px; }
+.freq-period { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: var(--white); }
+.freq-items { display: flex; flex-direction: column; gap: 10px; }
+.freq-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.4;
+}
+.freq-item::before { content: '·'; color: var(--lime); font-size: 18px; line-height: 1; flex-shrink: 0; }
+
+/* ── WARNING SIGNS ── */
+.warning-section { background: var(--white); }
+.warning-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+.warning-card {
+  border-radius: 14px; padding: 28px;
+  border: 1px solid var(--border); transition: all 0.25s;
+}
+.warning-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.08); }
+.wc-severity {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  margin-bottom: 16px;
+}
+.sev-critical { background: #fdecea; color: #c62828; }
+.sev-moderate { background: #fff8e1; color: #e65100; }
+.sev-monitor { background: #e8f5e9; color: #2e7d32; }
+.wc-title { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.wc-sign { font-size: 28px; margin-bottom: 12px; }
+.wc-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; margin-bottom: 16px; }
+.wc-action {
+  font-size: 12px; font-weight: 700; color: var(--green-light);
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ── PRODUCTS ── */
+.products-section { background: var(--surface); }
+.products-intro { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; margin-bottom: 48px; }
+.products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.product-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px; display: flex;
+  flex-direction: column; gap: 20px; transition: all 0.25s; cursor: pointer;
+  position: relative; overflow: hidden;
+}
+.product-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; background: var(--lime); transform: scaleX(0);
+  transform-origin: left; transition: transform 0.3s;
+}
+.product-card:hover { box-shadow: 0 12px 40px rgba(26,58,42,0.12); transform: translateY(-3px); }
+.product-card:hover::after { transform: scaleX(1); }
+.product-card.featured {
+  background: var(--green); color: var(--white);
+  grid-column: span 2;
+}
+.product-card.featured::after { background: var(--lime); }
+.pc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+  letter-spacing: 0.06em; text-transform: uppercase; width: fit-content;
+}
+.badge-best { background: var(--lime); color: var(--green); }
+.badge-new { background: var(--warning); color: #fff; }
+.badge-popular { background: var(--cream-dark); color: var(--brown); }
+.product-card.featured .badge-popular { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+.pc-icon { font-size: 36px; }
+.pc-name {
+  font-family: 'Lora', serif; font-weight: 600;
+  font-size: 20px; color: var(--green); line-height: 1.2;
+}
+.product-card.featured .pc-name { color: var(--white); }
+.pc-desc { font-size: 13px; color: var(--text-light); line-height: 1.7; flex: 1; }
+.product-card.featured .pc-desc { color: rgba(255,255,255,0.65); }
+.pc-includes { display: flex; flex-direction: column; gap: 7px; }
+.pc-include {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 12px; color: var(--text-light); line-height: 1.4;
+}
+.product-card.featured .pc-include { color: rgba(255,255,255,0.6); }
+.pc-include::before { content: '✓'; color: var(--lime); font-weight: 800; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+.pc-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 20px; border-top: 1px solid var(--border); gap: 16px;
+}
+.product-card.featured .pc-footer { border-top-color: rgba(255,255,255,0.15); }
+.pc-price { display: flex; flex-direction: column; gap: 2px; }
+.pc-amount { font-size: 22px; font-weight: 800; color: var(--green); letter-spacing: -0.5px; }
+.product-card.featured .pc-amount { color: var(--lime); }
+.pc-note { font-size: 11px; color: var(--text-light); }
+.product-card.featured .pc-note { color: rgba(255,255,255,0.45); }
+.pc-btn {
+  padding: 11px 22px; border-radius: 8px; border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px;
+  font-weight: 800; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.product-card:not(.featured) .pc-btn { background: var(--green); color: var(--white); }
+.product-card:not(.featured) .pc-btn:hover { background: var(--green-mid); }
+.product-card.featured .pc-btn { background: var(--lime); color: var(--green); }
+.product-card.featured .pc-btn:hover { background: var(--lime-soft); }
+
+/* ── TIPS SECTION ── */
+.tips-section { background: var(--cream); }
+.tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 48px; }
+.tip-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 14px; padding: 28px; display: flex; gap: 20px;
+  transition: all 0.2s;
+}
+.tip-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.06); }
+.tip-num {
+  font-family: 'Lora', serif; font-size: 36px; font-weight: 600;
+  color: var(--cream-dark); line-height: 1; flex-shrink: 0; width: 48px;
+}
+.tip-body {}
+.tip-title { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.tip-desc { font-size: 13px; color: var(--text-light); line-height: 1.7; }
+
+/* ── CTA SECTION ── */
+.cta-section {
+  background: var(--green); padding: 96px 48px; text-align: center;
+  position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(168,217,74,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-section .section-label { justify-content: center; color: var(--lime); }
+.cta-section .section-label::before { background: rgba(168,217,74,0.5); }
+.cta-section .section-title { color: var(--white); margin: 0 auto 16px; }
+.cta-section .section-title em { color: var(--lime); }
+.cta-sub { color: rgba(255,255,255,0.6); font-size: 16px; max-width: 480px; margin: 0 auto 40px; line-height: 1.7; }
+.cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.cta-note { color: rgba(255,255,255,0.35); font-size: 12px; margin-top: 20px; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--text); padding: 60px 48px 40px;
+}
+.footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 48px; }
+.footer-brand {}
+.footer-logo-text { font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 12px; }
+.footer-logo-text span { color: var(--lime); }
+.footer-tagline { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.6; max-width: 240px; }
+.footer-col-title { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; list-style: none; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--lime); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s; padding: 24px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border-radius: 20px; max-width: 580px;
+  width: 100%; max-height: 88vh; overflow-y: auto;
+  transform: translateY(16px) scale(0.98); transition: transform 0.3s;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-header {
+  padding: 32px 36px 24px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start; position: sticky; top: 0; background: var(--white); z-index: 2; border-radius: 20px 20px 0 0;
+}
+.modal-title { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: var(--green); }
+.modal-close { background: var(--cream-dark); border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--text-mid); transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+.modal-close:hover { background: var(--border-dark); }
+.modal-body { padding: 28px 36px 36px; }
+.modal-badge { display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 16px; }
+.modal-desc { font-size: 14px; color: var(--text-mid); line-height: 1.75; margin-bottom: 24px; }
+.modal-section-title { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 14px; }
+.modal-items { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.modal-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-mid); padding: 12px 0; border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5; }
+.modal-item:last-child { border-bottom: none; }
+.modal-item-check { color: var(--green); font-weight: 800; flex-shrink: 0; }
+.modal-price-row { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.modal-price-amount { font-size: 36px; font-weight: 800; color: var(--green); letter-spacing: -1px; }
+.modal-price-note { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+.modal-buy-btn { width: 100%; padding: 16px; border-radius: 10px; border: none; background: var(--green); color: var(--white); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+.modal-buy-btn:hover { background: var(--green-mid); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(26,58,42,0.25); }
+.modal-secure { text-align: center; font-size: 11px; color: var(--text-light); margin-top: 12px; }
+
+/* ── REVEAL ── */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.1s; }
+.reveal-d2 { transition-delay: 0.2s; }
+.reveal-d3 { transition-delay: 0.3s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  nav { padding: 0 20px; }
+  .nav-links li:not(:last-child) { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; gap: 48px; }
+  .section { padding: 64px 24px; }
+  .how-grid { grid-template-columns: 1fr 1fr; }
+  .guide-grid { grid-template-columns: 1fr; }
+  .checklist-panel { position: static; }
+  .freq-grid { grid-template-columns: 1fr 1fr; }
+  .warning-grid { grid-template-columns: 1fr; }
+  .products-intro { grid-template-columns: 1fr; }
+  .products-grid { grid-template-columns: 1fr; }
+  .product-card.featured { grid-column: span 1; }
+  .tips-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-bottom { flex-direction: column; gap: 12px; }
+}
+
+  /* ── FAQ ── */
+  .faq-section { background: var(--white); }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 60px; margin-top: 48px; }
+  .faq-item {
+    padding: 24px 0; border-bottom: 1px solid var(--border);
+    cursor: pointer; user-select: none;
+  }
+  .faq-item:first-child { border-top: 1px solid var(--border); }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; font-size: 15px; font-weight: 700; color: var(--green);
+  }
+  .faq-icon {
+    font-size: 22px; color: var(--green-light); flex-shrink: 0;
+    transition: transform 0.3s ease; line-height: 1;
+  }
+  .faq-item.open .faq-icon { transform: rotate(45deg); color: var(--green); }
+  .faq-a {
+    font-size: 13px; color: var(--text-mid); line-height: 1.75;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 200px; margin-top: 12px; }
+  @media (max-width: 960px) {
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo"><span class="dot">◆</span> FacilityPro</a>
+  <ul class="nav-links">
+    <li><a href="#guide">Maintenance Guide</a></li>
+    <li><a href="#frequency">Schedules</a></li>
+    <li><a href="#warnings">Warning Signs</a></li>
+    <li><a href="#products">Downloads</a></li>
+    <li><a href="https://selar.com/m/facilitypro" target="_blank" class="nav-cta">Buy on Selar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-pill">Free Maintenance Guide</div>
+    <h1>Keep every<br/><em>facility</em> in<br/>perfect shape.</h1>
+    <p class="hero-sub">The complete practical guide for facility managers, estate officers, and building supervisors — covering offices, hospitals, schools, and estates. Know what to check, when to check it, and what to do when things go wrong.</p>
+    <div class="hero-actions">
+      <a href="#guide" class="btn-lime">Start the Guide →</a>
+      <a href="#products" class="btn-outline-white">Download Packs</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item">
+        <div class="trust-num">6</div>
+        <div class="trust-label">Facility types covered</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">120+</div>
+        <div class="trust-label">Maintenance checks</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-num">4</div>
+        <div class="trust-label">Schedule tiers</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card">
+      <div class="hc-title">Today's Maintenance Status</div>
+      <div class="hc-item">
+        <div class="hc-icon green">🔌</div>
+        <div class="hc-text">
+          <div class="hc-name">Electrical Systems</div>
+          <div class="hc-sub">Last checked: 3 days ago</div>
+        </div>
+        <span class="hc-status status-ok">Good</span>
+      </div>
+      <div class="hc-item">
+        <div class="hc-icon orange">🚿</div>
+        <div class="hc-text">
+          <div class="hc-name">Plumbing & Drainage</div>
+          <div class="hc-sub">Monthly check due in 2 days</div>
+        </div>
+        <span class="hc-status status-due">Due Soon</span>
+      </div>
+      <div class="hc-item">
+        <div class="hc-icon red">🛗</div>
+        <div class="hc-text">
+          <div class="hc-name">Elevator / Lift</div>
+          <div class="hc-sub">Quarterly service overdue</div>
+        </div>
+        <span class="hc-status status-overdue">Overdue</span>
+      </div>
+      <div class="hc-item">
+        <div class="hc-icon green">🔥</div>
+        <div class="hc-text">
+          <div class="hc-name">Fire Safety Equipment</div>
+          <div class="hc-sub">Annual check: 4 months away</div>
+        </div>
+        <span class="hc-status status-ok">On Track</span>
+      </div>
+      <div class="hc-item">
+        <div class="hc-icon blue">❄️</div>
+        <div class="hc-text">
+          <div class="hc-name">HVAC / Air Conditioning</div>
+          <div class="hc-sub">Filter cleaning due today</div>
+        </div>
+        <span class="hc-status status-due">Due Today</span>
+      </div>
+      <div class="hc-mini">
+        <div class="mini-stat">
+          <div class="mini-val">73%</div>
+          <div class="mini-label">Checks complete this month</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-val">2</div>
+          <div class="mini-label">Items need attention now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how">
+  <div class="section-inner">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="section-title reveal">Four steps to a<br/><em>well-maintained</em> building.</h2>
+    <div class="how-grid reveal reveal-d1">
+      <div class="how-step">
+        <div class="step-num">01</div>
+        <div class="step-icon">🏢</div>
+        <div class="step-title">Know Your Facility</div>
+        <p class="step-desc">Identify your building type, size, systems, and critical assets. Different facilities have different priorities — a hospital has different risks than an office block.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">02</div>
+        <div class="step-icon">📅</div>
+        <div class="step-title">Set Your Schedule</div>
+        <p class="step-desc">Use our frequency guide to assign daily, weekly, monthly, quarterly, and annual checks to the right people. A schedule that isn't followed is no schedule at all.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">03</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">Inspect & Record</div>
+        <p class="step-desc">Walk each zone with a checklist. Document findings — good or bad. A written record protects you, tracks trends, and shows contractors what needs fixing.</p>
+      </div>
+      <div class="how-step">
+        <div class="step-num">04</div>
+        <div class="step-icon">⚡</div>
+        <div class="step-title">Act Fast on Issues</div>
+        <p class="step-desc">Small problems become expensive ones fast. Know the difference between a monitor-and-watch issue and something that needs a contractor today — before it escalates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE GUIDE -->
+<section class="section guide" id="guide">
+  <div class="section-inner">
+    <div class="section-label reveal">Maintenance Guide</div>
+    <h2 class="section-title reveal">Your facility type,<br/><em>your checklist.</em></h2>
+    <p class="section-sub reveal">Select your facility below to get a tailored zone-by-zone maintenance guide with interactive checklists you can work through right now.</p>
+
+    <div class="facility-tabs reveal reveal-d1">
+      <button class="ftab active" onclick="switchFacility('office', this)">🏢 Office Building</button>
+      <button class="ftab" onclick="switchFacility('estate', this)">🏘️ Residential Estate</button>
+      <button class="ftab" onclick="switchFacility('hospital', this)">🏥 Hospital / Clinic</button>
+      <button class="ftab" onclick="switchFacility('school', this)">🏫 School / Campus</button>
+      <button class="ftab" onclick="switchFacility('industrial', this)">🏭 Industrial Facility</button>
+      <button class="ftab" onclick="switchFacility('retail', this)">🏬 Retail / Mall</button>
+    </div>
+
+    <!-- OFFICE -->
+    <div class="guide-content active" id="facility-office">
+      <div class="guide-grid">
+        <div class="maintenance-zones">
+          <div class="zone-card"><div class="zone-emoji">🔌</div><div class="zone-body"><div class="zone-name">Electrical & Power Systems</div><div class="zone-desc">Check distribution boards, sockets, lighting, emergency power systems, and UPS units. Faulty wiring is the leading cause of office fires.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Visual</span><span class="zone-tag tag-monthly">Monthly Test</span><span class="zone-tag tag-annual">Annual Inspection</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">❄️</div><div class="zone-body"><div class="zone-name">HVAC & Air Conditioning</div><div class="zone-desc">Clean or replace filters, check refrigerant levels, inspect ductwork for leaks. Poor air quality reduces staff productivity by up to 11%.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-quarterly">Quarterly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🚿</div><div class="zone-body"><div class="zone-name">Plumbing & Toilets</div><div class="zone-desc">Check for leaks, blocked drains, running cisterns, and hot water function. Office plumbing issues can cause significant damage quickly.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-monthly">Monthly Inspection</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔥</div><div class="zone-body"><div class="zone-name">Fire Safety Systems</div><div class="zone-desc">Test smoke detectors, inspect extinguishers, check emergency exit lights, and confirm evacuation routes are clear at all times.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Test</span><span class="zone-tag tag-annual">Annual Certification</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🛗</div><div class="zone-body"><div class="zone-name">Lifts & Elevators</div><div class="zone-desc">Inspect doors, cabin lighting, emergency phones, and mechanical components. Elevators must be certified by a licensed engineer annually.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Check</span><span class="zone-tag tag-quarterly">Quarterly Service</span><span class="zone-tag tag-annual">Annual Cert</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🏗️</div><div class="zone-body"><div class="zone-name">Structure & Roof</div><div class="zone-desc">Inspect roof for leaks, cracks in walls, ceiling damp, and floor damage. Structural issues caught early cost a fraction of emergency repairs.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Walk</span><span class="zone-tag tag-annual">Annual Survey</span></div></div></div>
+        </div>
+        <div class="checklist-panel">
+          <div class="cp-title">Office — Weekly Checklist</div>
+          <div class="cp-sub">Tap items to mark complete. Progress saves in session.</div>
+          <div class="checklist" id="cl-office">
+            <div class="cl-section-title">Electrical</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check all emergency lights are working</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect distribution board — no tripped breakers</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test UPS backup battery indicator</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-section-title">HVAC</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check AC units are cooling properly on all floors</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect visible vents — no blockages or mould</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-section-title">Plumbing</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check all toilets flush correctly</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect under sinks for leaks</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test hot water in all kitchenettes / pantries</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-section-title">Safety</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">All fire exits clear and doors operational</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Fire extinguishers in correct positions, seals intact</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Smoke detectors — test one per floor per week</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Structure</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Walk roof (if accessible) — check drainage outlets</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect ceiling tiles for water stains or sagging</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-label"><span>Progress</span><span id="cl-office-pct">0%</span></div>
+            <div class="pb"><div class="pb-fill" id="cl-office-bar" style="width:0%"></div></div>
+            <div class="pb-note">13 items in this checklist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESTATE -->
+    <div class="guide-content" id="facility-estate">
+      <div class="guide-grid">
+        <div class="maintenance-zones">
+          <div class="zone-card"><div class="zone-emoji">🚪</div><div class="zone-body"><div class="zone-name">Gates, Fencing & Security</div><div class="zone-desc">Check gate motors, barriers, fencing integrity, CCTV cameras, and intercom systems. Security failures affect resident confidence and property values.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-monthly">Monthly Test</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">💡</div><div class="zone-body"><div class="zone-name">Street & Common Area Lighting</div><div class="zone-desc">Inspect all pathway lights, car park lighting, stairwell lights, and timer controls. Darkness in common areas is both a safety and liability issue.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Walk</span><span class="zone-tag tag-monthly">Monthly Timer Check</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🌊</div><div class="zone-body"><div class="zone-name">Drainage & Sewage</div><div class="zone-desc">Clear surface drains, inspect soak-away pits, and check for blocked estate sewers. Flooding during rains costs far more than regular drain clearing.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Clear</span><span class="zone-tag tag-quarterly">Quarterly Flush</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🏊</div><div class="zone-body"><div class="zone-name">Recreational & Common Areas</div><div class="zone-desc">Inspect pool equipment, gym machinery, children's play areas, and landscaping. Damaged equipment is a liability and drives resident complaints.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Inspect</span><span class="zone-tag tag-monthly">Monthly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">⚡</div><div class="zone-body"><div class="zone-name">Generator & Power Systems</div><div class="zone-desc">Run load test, check fuel levels, inspect coolant, and test automatic changeover. Estate generators that fail during an outage cause immediate crisis.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Run</span><span class="zone-tag tag-monthly">Monthly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🛣️</div><div class="zone-body"><div class="zone-name">Roads, Paths & Car Parks</div><div class="zone-desc">Check potholes, drainage channels, line markings, speed bumps, and road signs. Estate roads deteriorate quickly without preventive patching.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Walk</span><span class="zone-tag tag-annual">Annual Survey</span></div></div></div>
+        </div>
+        <div class="checklist-panel">
+          <div class="cp-title">Estate — Weekly Checklist</div>
+          <div class="cp-sub">Tap items to mark complete. Progress saves in session.</div>
+          <div class="checklist" id="cl-estate">
+            <div class="cl-section-title">Security</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test all gate motors — open/close cycle</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check all CCTV cameras are recording</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect perimeter fence for breaks or damage</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Lighting & Power</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Walk estate at night — identify failed lights</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Run generator — check oil, fuel, coolant</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test ATS (automatic transfer switch) changeover</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-section-title">Drainage</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Clear leaves and debris from surface drains</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check car park drainage channels — not blocked</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-section-title">Common Areas</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect gym equipment — no damage or loose parts</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check children's play area — no sharp edges</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect road surfaces for new potholes</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-label"><span>Progress</span><span id="cl-estate-pct">0%</span></div>
+            <div class="pb"><div class="pb-fill" id="cl-estate-bar" style="width:0%"></div></div>
+            <div class="pb-note">11 items in this checklist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOSPITAL -->
+    <div class="guide-content" id="facility-hospital">
+      <div class="guide-grid">
+        <div class="maintenance-zones">
+          <div class="zone-card"><div class="zone-emoji">🏥</div><div class="zone-body"><div class="zone-name">Medical Gas & Oxygen Systems</div><div class="zone-desc">Check pipeline pressure, cylinder levels, manifold connections, and alarm panels. Medical gas failure is a life-threatening emergency.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily/Weekly</span><span class="zone-tag tag-monthly">Monthly Cert</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">⚡</div><div class="zone-body"><div class="zone-name">Emergency Power & UPS</div><div class="zone-desc">Test generator auto-start, check UPS for theatres and ICU, inspect fuel levels. Hospitals cannot lose power — ever.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Test</span><span class="zone-tag tag-monthly">Monthly Load Test</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">❄️</div><div class="zone-body"><div class="zone-name">Cold Chain & Refrigeration</div><div class="zone-desc">Log temperatures for all medication fridges, vaccine stores, and blood banks. Temperature excursions can destroy valuable medical supplies.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily Logs</span><span class="zone-tag tag-monthly">Monthly Calibrate</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🚿</div><div class="zone-body"><div class="zone-name">Water & Sanitation</div><div class="zone-desc">Test water temperature to prevent Legionella, check autoclave water quality, inspect hand-washing stations, and confirm hot water delivery.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Temp</span><span class="zone-tag tag-quarterly">Quarterly Test</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔥</div><div class="zone-body"><div class="zone-name">Fire Suppression & Safety</div><div class="zone-desc">Inspect sprinkler heads, check suppression systems in high-risk areas, test alarms. Hospitals must have 24/7 fire containment capability.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Test</span><span class="zone-tag tag-annual">Annual Cert</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">♻️</div><div class="zone-body"><div class="zone-name">Waste Management Systems</div><div class="zone-desc">Inspect clinical waste storage, sharps bins, waste disposal routes, and incinerator function. Improper medical waste handling is a serious health risk.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily Check</span><span class="zone-tag tag-monthly">Monthly Audit</span></div></div></div>
+        </div>
+        <div class="checklist-panel">
+          <div class="cp-title">Hospital — Critical Checks</div>
+          <div class="cp-sub">These checks should happen every single day without exception.</div>
+          <div class="checklist" id="cl-hospital">
+            <div class="cl-section-title">Life Safety (Daily)</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Log all medical refrigerator temperatures</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check oxygen pipeline pressure at main manifold</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect generator fuel level — min 75% at all times</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check UPS battery status for Theatre & ICU</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-section-title">Weekly Checks</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Run generator under load for 30 minutes</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test all fire alarm call points systematically</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check hot water temp at taps (min 50°C for Legionella)</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect clinical waste storage — not overflowing</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Monthly</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Calibrate all medical refrigerator thermometers</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test all emergency exit lights</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-label"><span>Progress</span><span id="cl-hospital-pct">0%</span></div>
+            <div class="pb"><div class="pb-fill" id="cl-hospital-bar" style="width:0%"></div></div>
+            <div class="pb-note">10 items in this checklist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHOOL -->
+    <div class="guide-content" id="facility-school">
+      <div class="guide-grid">
+        <div class="maintenance-zones">
+          <div class="zone-card"><div class="zone-emoji">🏫</div><div class="zone-body"><div class="zone-name">Classrooms & Learning Spaces</div><div class="zone-desc">Check seating, lighting, ventilation, ceiling fans, and projector/screen equipment. Comfortable learning environments directly affect student performance.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-monthly">Monthly Deep Clean</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🚽</div><div class="zone-body"><div class="zone-name">Toilets & Water Facilities</div><div class="zone-desc">Ensure adequate water supply, inspect all toilet blocks, check soap dispensers and hand dryers. Schools with poor sanitation face regulatory action.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily Check</span><span class="zone-tag tag-monthly">Monthly Inspect</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">⚽</div><div class="zone-body"><div class="zone-name">Sports Grounds & Playgrounds</div><div class="zone-desc">Inspect goal posts, play equipment, field drainage, and boundary fencing. Damaged equipment causes injuries and legal liability for schools.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-quarterly">Quarterly Inspect</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔒</div><div class="zone-body"><div class="zone-name">Security & Access Control</div><div class="zone-desc">Check perimeter walls, gate locks, visitor management systems, and CCTV coverage. School security is a safeguarding requirement in most jurisdictions.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-monthly">Monthly Audit</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔥</div><div class="zone-body"><div class="zone-name">Fire Safety</div><div class="zone-desc">Test alarms, ensure all extinguishers are present and serviced, confirm assembly points are marked and accessible. Run evacuation drills twice per term.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Test</span><span class="zone-tag tag-annual">Annual Drill</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🏗️</div><div class="zone-body"><div class="zone-name">Roofs, Gutters & Structure</div><div class="zone-desc">Inspect for leaks, cracked render, blocked gutters, and ceiling damage after heavy rain. School buildings must meet minimum safety standards for occupancy.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Walk</span><span class="zone-tag tag-annual">Annual Survey</span></div></div></div>
+        </div>
+        <div class="checklist-panel">
+          <div class="cp-title">School — Weekly Checklist</div>
+          <div class="cp-sub">Tap items to mark complete.</div>
+          <div class="checklist" id="cl-school">
+            <div class="cl-section-title">Safety First</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test fire alarm manually — confirm audible in all blocks</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check all extinguishers — seals intact, correct positions</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect playground equipment — no loose bolts or sharp edges</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Toilets & Water</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">All toilet blocks have water supply and paper</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check soap dispensers — refill as needed</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect all cisterns — no continuous running</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Classrooms</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check all ceiling fans are working in every classroom</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect classroom lighting — replace blown bulbs</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Exterior</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Walk perimeter fence — identify gaps or damage</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check gate locks and security — all functional</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-label"><span>Progress</span><span id="cl-school-pct">0%</span></div>
+            <div class="pb"><div class="pb-fill" id="cl-school-bar" style="width:0%"></div></div>
+            <div class="pb-note">10 items in this checklist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INDUSTRIAL -->
+    <div class="guide-content" id="facility-industrial">
+      <div class="guide-grid">
+        <div class="maintenance-zones">
+          <div class="zone-card"><div class="zone-emoji">⚙️</div><div class="zone-body"><div class="zone-name">Production Machinery</div><div class="zone-desc">Check lubrication levels, belt tensions, bearing temperatures, and vibration. Unplanned machine downtime costs more than entire maintenance budgets.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily/Weekly</span><span class="zone-tag tag-monthly">Monthly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔌</div><div class="zone-body"><div class="zone-name">High-Voltage Electrical</div><div class="zone-desc">Inspect switchgear, transformer connections, earth bonding, and cable routes. Industrial electrical faults cause fires, injuries, and catastrophic downtime.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Check</span><span class="zone-tag tag-annual">Annual Inspection</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🌬️</div><div class="zone-body"><div class="zone-name">Ventilation & Extraction</div><div class="zone-desc">Check fume extraction, dust collection, and general ventilation systems. Industrial air quality affects both worker health and equipment longevity.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-quarterly">Quarterly Clean</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">💧</div><div class="zone-body"><div class="zone-name">Compressed Air & Hydraulics</div><div class="zone-desc">Check compressor oil, drain condensate, inspect pressure relief valves, and test pressure gauges. Compressed air leaks waste enormous energy.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-monthly">Monthly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔥</div><div class="zone-body"><div class="zone-name">Fire & Hazard Systems</div><div class="zone-desc">Inspect foam/CO2 suppression systems, flammable material storage, and spill containment. Industrial fires are faster and more dangerous than commercial fires.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Inspect</span><span class="zone-tag tag-annual">Annual Cert</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🏗️</div><div class="zone-body"><div class="zone-name">Floors, Loading Bays & Structure</div><div class="zone-desc">Check floor load ratings, inspect loading bay equipment, crane rails, and overhead structures. Structural failures in industrial facilities have fatal consequences.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Walk</span><span class="zone-tag tag-annual">Annual Survey</span></div></div></div>
+        </div>
+        <div class="checklist-panel">
+          <div class="cp-title">Industrial — Daily Checklist</div>
+          <div class="cp-sub">Complete before production begins each day.</div>
+          <div class="checklist" id="cl-industrial">
+            <div class="cl-section-title">Before Start-Up</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check lubrication on all rotating equipment</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Drain compressor condensate — no water in air lines</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check compressor oil level</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect all safety guards are in place on machines</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-section-title">Electrical</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check MDB — no tripped breakers</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect visible cable routes — no damage</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-section-title">Safety</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">All emergency stop buttons accessible and tested</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Fire extinguishers in correct positions</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Spill kits stocked and accessible</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-label"><span>Progress</span><span id="cl-industrial-pct">0%</span></div>
+            <div class="pb"><div class="pb-fill" id="cl-industrial-bar" style="width:0%"></div></div>
+            <div class="pb-note">9 items in this checklist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETAIL -->
+    <div class="guide-content" id="facility-retail">
+      <div class="guide-grid">
+        <div class="maintenance-zones">
+          <div class="zone-card"><div class="zone-emoji">🛒</div><div class="zone-body"><div class="zone-name">Customer-Facing Areas</div><div class="zone-desc">Inspect flooring, display fixtures, fitting rooms, trolleys, and baskets. Damaged customer areas reduce dwell time, sales, and brand perception.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily Check</span><span class="zone-tag tag-monthly">Monthly Deep</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">❄️</div><div class="zone-body"><div class="zone-name">Refrigeration & Cold Chain</div><div class="zone-desc">Log temperatures for all display chillers and freezers, check door seals, and inspect condensers. Cold chain failure leads to stock loss and health risk.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily Temp Log</span><span class="zone-tag tag-monthly">Monthly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🚗</div><div class="zone-body"><div class="zone-name">Car Park & External</div><div class="zone-desc">Inspect barriers, lighting, drainage, trolley bays, and signage. Car park incidents are among the most common liability claims for retail facilities.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Check</span><span class="zone-tag tag-monthly">Monthly Inspect</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🛗</div><div class="zone-body"><div class="zone-name">Escalators & Travellators</div><div class="zone-desc">Check handrails, safety stops, step gaps, and cleaning schedules. Escalator injuries are a major liability and operational risk for malls.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Daily Check</span><span class="zone-tag tag-quarterly">Quarterly Service</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">💡</div><div class="zone-body"><div class="zone-name">Lighting & Ambience</div><div class="zone-desc">Check display lighting, emergency lighting, signage illumination, and energy management systems. Good lighting directly drives retail sales.</div><div class="zone-tags"><span class="zone-tag tag-weekly">Weekly Walk</span><span class="zone-tag tag-monthly">Monthly Audit</span></div></div></div>
+          <div class="zone-card"><div class="zone-emoji">🔥</div><div class="zone-body"><div class="zone-name">Fire Safety & Suppression</div><div class="zone-desc">Inspect suppression systems (especially in food court areas), check sprinkler heads, and confirm all extinguishers are correctly positioned and serviced.</div><div class="zone-tags"><span class="zone-tag tag-monthly">Monthly Inspect</span><span class="zone-tag tag-annual">Annual Cert</span></div></div></div>
+        </div>
+        <div class="checklist-panel">
+          <div class="cp-title">Retail — Opening Checklist</div>
+          <div class="cp-sub">Complete before opening to the public each day.</div>
+          <div class="checklist" id="cl-retail">
+            <div class="cl-section-title">Before Opening</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Log all chiller and freezer temperatures</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check escalators — handrails moving, no obstructions</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect customer floor area — no trip hazards</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Test all fire exit doors — open freely from inside</span><span class="cl-freq tag-weekly zone-tag">Daily</span></div>
+            <div class="cl-section-title">Weekly</div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check car park lighting — all bays illuminated</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Inspect car park barriers and entry systems</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Walk fitting rooms — inspect fixtures and lighting</span><span class="cl-freq tag-weekly zone-tag">Weekly</span></div>
+            <div class="cl-item" onclick="toggleCheck(this)"><div class="cl-check"></div><span class="cl-text">Check extinguishers — seals intact, accessible</span><span class="cl-freq tag-monthly zone-tag">Monthly</span></div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div class="pb-label"><span>Progress</span><span id="cl-retail-pct">0%</span></div>
+            <div class="pb"><div class="pb-fill" id="cl-retail-bar" style="width:0%"></div></div>
+            <div class="pb-note">8 items in this checklist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FREQUENCY GUIDE -->
+<section class="section freq-section" id="frequency">
+  <div class="section-inner">
+    <div class="section-label reveal" style="color:var(--lime);"><span style="background:rgba(168,217,74,0.4);"></span>Maintenance Schedules</div>
+    <h2 class="section-title reveal" style="color:var(--white);">When to check <em style="color:var(--lime);">what.</em></h2>
+    <p class="section-sub reveal" style="color:rgba(255,255,255,0.55);">The right frequency is as important as the check itself. Too rarely and problems compound. Too often and you waste resources. Here's the framework.</p>
+    <div class="freq-grid reveal reveal-d1">
+      <div class="freq-card weekly">
+        <div class="freq-head"><div class="freq-icon">📅</div><div class="freq-period">Weekly</div></div>
+        <div class="freq-items">
+          <div class="freq-item">Visual inspection of all electrical panels</div>
+          <div class="freq-item">Check fire exit routes are clear</div>
+          <div class="freq-item">Inspect plumbing for visible leaks</div>
+          <div class="freq-item">Test one smoke detector per floor</div>
+          <div class="freq-item">Check CCTV and security systems</div>
+          <div class="freq-item">Inspect lighting — replace blown bulbs</div>
+          <div class="freq-item">Walk roof drainage outlets</div>
+        </div>
+      </div>
+      <div class="freq-card monthly">
+        <div class="freq-head"><div class="freq-icon">🗓️</div><div class="freq-period">Monthly</div></div>
+        <div class="freq-items">
+          <div class="freq-item">Full fire alarm system test</div>
+          <div class="freq-item">AC filter inspection and cleaning</div>
+          <div class="freq-item">Generator load test (30 mins)</div>
+          <div class="freq-item">Inspect all fire extinguishers</div>
+          <div class="freq-item">Check emergency lighting batteries</div>
+          <div class="freq-item">Test all plumbing water pressures</div>
+          <div class="freq-item">Inspect building exterior for damage</div>
+        </div>
+      </div>
+      <div class="freq-card quarterly">
+        <div class="freq-head"><div class="freq-icon">🔄</div><div class="freq-period">Quarterly</div></div>
+        <div class="freq-items">
+          <div class="freq-item">Full HVAC service and filter change</div>
+          <div class="freq-item">Elevator / lift service inspection</div>
+          <div class="freq-item">Drain and sewer flush inspection</div>
+          <div class="freq-item">Pest control treatment</div>
+          <div class="freq-item">Electrical thermography scan</div>
+          <div class="freq-item">Roof and gutters full inspection</div>
+          <div class="freq-item">Review maintenance log and trends</div>
+        </div>
+      </div>
+      <div class="freq-card annual">
+        <div class="freq-head"><div class="freq-icon">📆</div><div class="freq-period">Annual</div></div>
+        <div class="freq-items">
+          <div class="freq-item">Full electrical installation inspection</div>
+          <div class="freq-item">Elevator recertification (licensed engineer)</div>
+          <div class="freq-item">Fire suppression system certification</div>
+          <div class="freq-item">Structural survey by engineer</div>
+          <div class="freq-item">Full water hygiene risk assessment</div>
+          <div class="freq-item">Generator major service and overhaul</div>
+          <div class="freq-item">Insurance and compliance review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WARNING SIGNS -->
+<section class="section warning-section" id="warnings">
+  <div class="section-inner">
+    <div class="section-label reveal">Warning Signs</div>
+    <h2 class="section-title reveal">Spot these <em>before</em><br/>they become emergencies.</h2>
+    <p class="section-sub reveal">Most major building failures give you warning signs weeks or months before they become crises. Here's what to look for — and how urgent each one is.</p>
+    <div class="warning-grid reveal reveal-d1">
+      <div class="warning-card">
+        <div class="wc-sign">💧</div>
+        <span class="wc-severity sev-critical">● Critical</span>
+        <div class="wc-title">Brown stains on ceiling tiles</div>
+        <p class="wc-desc">Active water ingress from above. Could be plumbing, roof, or AC condensate. If left, it causes ceiling collapse, mould growth, and electrical faults above. Act within 24 hours.</p>
+        <div class="wc-action">→ Call a plumber and roofer immediately</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">⚡</div>
+        <span class="wc-severity sev-critical">● Critical</span>
+        <div class="wc-title">Breakers tripping repeatedly</div>
+        <p class="wc-desc">A circuit breaker that keeps tripping is telling you there is a fault — overload, short circuit, or failing appliance. Never tape or bypass a breaker. This is a fire waiting to happen.</p>
+        <div class="wc-action">→ Isolate the circuit, call a licensed electrician</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">🔥</div>
+        <span class="wc-severity sev-critical">● Critical</span>
+        <div class="wc-title">Burning smell near switchboards</div>
+        <p class="wc-desc">A burning or hot plastic smell from an electrical panel or socket is a pre-fire condition. Evacuate the area, isolate power if safely possible, and call the fire service.</p>
+        <div class="wc-action">→ Evacuate immediately, call fire service</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">🏗️</div>
+        <span class="wc-severity sev-moderate">● Moderate</span>
+        <div class="wc-title">Diagonal cracks in walls</div>
+        <p class="wc-desc">Hairline cracks are normal. Diagonal cracks running from window or door corners can indicate foundation movement or structural stress. Monitor size — if growing, act fast.</p>
+        <div class="wc-action">→ Mark, monitor, commission structural survey</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">🌊</div>
+        <span class="wc-severity sev-moderate">● Moderate</span>
+        <div class="wc-title">Slow or gurgling drains</div>
+        <p class="wc-desc">Gurgling from multiple drains simultaneously means a blockage deep in the sewer line — not just a single waste pipe. If left, it causes sewage backup and health hazard.</p>
+        <div class="wc-action">→ Jet-wash drainage lines within the week</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">❄️</div>
+        <span class="wc-severity sev-moderate">● Moderate</span>
+        <div class="wc-title">AC blowing warm or weak air</div>
+        <p class="wc-desc">Reduced cooling usually means a blocked filter, low refrigerant, or failing compressor. Running an AC in this state causes further damage and energy waste.</p>
+        <div class="wc-action">→ Service within 2 weeks, check filters first</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">🛗</div>
+        <span class="wc-severity sev-moderate">● Moderate</span>
+        <div class="wc-title">Lift jolting or making noise</div>
+        <p class="wc-desc">Jerking, grinding, or unusual noises from an elevator are early signs of mechanical wear — guides, ropes, or safety brakes. Take it out of service until inspected.</p>
+        <div class="wc-action">→ Out of service, call lift engineer within 48hrs</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">🦟</div>
+        <span class="wc-severity sev-monitor">● Monitor</span>
+        <div class="wc-title">Sudden increase in pests</div>
+        <p class="wc-desc">A sudden pest surge — cockroaches, rats, or flies — usually indicates a new entry point, drainage problem, or food waste issue. Pests damage building fabric and create health risks.</p>
+        <div class="wc-action">→ Identify source, schedule pest control</div>
+      </div>
+      <div class="warning-card">
+        <div class="wc-sign">💨</div>
+        <span class="wc-severity sev-monitor">● Monitor</span>
+        <div class="wc-title">Persistent musty smell</div>
+        <p class="wc-desc">A damp, musty odour means hidden moisture and likely mould growth — often inside walls, under floors, or in ceiling voids. Mould causes respiratory problems and structural damage over time.</p>
+        <div class="wc-action">→ Locate source, improve ventilation, inspect hidden spaces</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section products-section" id="products">
+  <div class="section-inner">
+    <div class="products-intro">
+      <div>
+        <div class="section-label reveal">Downloadable Packs</div>
+        <h2 class="section-title reveal">Take the guide <em>offline.</em></h2>
+        <p class="section-sub reveal">Ready-made documents, checklists, and trackers built for real facility managers. Download, brand with your organisation's name, and deploy today. <span style="color:var(--green-light);font-weight:600;">Prices shown in ₦ NGN and USD equivalent (rate: $1 = ₦1,400).</span></p>
+      </div>
+      <a href="#" class="btn-lime reveal" style="white-space:nowrap;">See All Packs →</a>
+    </div>
+    <div class="products-grid reveal reveal-d1">
+
+      <!-- FEATURED -->
+      <div class="product-card featured" onclick="openModal('complete-pack')">
+        <span class="pc-badge badge-best">★ Complete Pack</span>
+        <div class="pc-icon">📦</div>
+        <div class="pc-name">Complete Facility Maintenance System</div>
+        <p class="pc-desc">Everything you need to run a professional maintenance operation — SOPs, checklists, logs, trackers, and contractor management templates — for any facility type. Download once, use forever.</p>
+        <div class="pc-includes">
+          <div class="pc-include">Full SOP suite — 20 controlled documents</div>
+          <div class="pc-include">Facility-specific checklists (6 building types)</div>
+          <div class="pc-include">Annual maintenance planner (Excel)</div>
+          <div class="pc-include">Issue escalation and tracking log</div>
+          <div class="pc-include">Contractor management templates</div>
+          <div class="pc-include">Staff inspection training guide</div>
+        </div>
+        <div class="pc-footer">
+          <div class="pc-price">
+            <div class="pc-amount">₦150,000 <span style="font-size:14px;font-weight:500;opacity:0.7;">≈ $107</span></div>
+            <div class="pc-note">One-time · Instant download · All formats</div>
+          </div>
+          <button class="pc-btn">Get Complete Pack →</button>
+        </div>
+      </div>
+
+      <!-- Checklist Pack -->
+      <div class="product-card" onclick="openModal('checklist-pack')">
+        <span class="pc-badge badge-popular">Popular</span>
+        <div class="pc-icon">✅</div>
+        <div class="pc-name">Master Checklist Pack</div>
+        <p class="pc-desc">Printable and digital checklists for all 6 facility types, covering daily, weekly, monthly, quarterly, and annual checks — ready to hand to your team today.</p>
+        <div class="pc-includes">
+          <div class="pc-include">6 facility-type checklists (30 sheets total)</div>
+          <div class="pc-include">Daily, weekly, monthly, quarterly & annual</div>
+          <div class="pc-include">Word + PDF + printable formats</div>
+          <div class="pc-include">Space for sign-off and date logging</div>
+        </div>
+        <div class="pc-footer">
+          <div class="pc-price">
+            <div class="pc-amount">₦35,000 <span style="font-size:14px;font-weight:500;opacity:0.6;">≈ $25</span></div>
+            <div class="pc-note">One-time · Instant download</div>
+          </div>
+          <button class="pc-btn">Get Checklists</button>
+        </div>
+      </div>
+
+      <!-- SOP Pack -->
+      <div class="product-card" onclick="openModal('sop-pack')">
+        <span class="pc-badge badge-new">New</span>
+        <div class="pc-icon">📋</div>
+        <div class="pc-name">Facility SOPs & Procedures</div>
+        <p class="pc-desc">Professional Standard Operating Procedures for every major building system — written clearly so any team member can follow them, regardless of technical background.</p>
+        <div class="pc-includes">
+          <div class="pc-include">20 SOPs covering all major systems</div>
+          <div class="pc-include">Electrical, plumbing, HVAC, fire, structure</div>
+          <div class="pc-include">Editable Word format with your branding</div>
+          <div class="pc-include">Document control register included</div>
+        </div>
+        <div class="pc-footer">
+          <div class="pc-price">
+            <div class="pc-amount">₦65,000 <span style="font-size:14px;font-weight:500;opacity:0.6;">≈ $46</span></div>
+            <div class="pc-note">One-time · Instant download</div>
+          </div>
+          <button class="pc-btn">Get SOPs</button>
+        </div>
+      </div>
+
+      <!-- Maintenance Planner -->
+      <div class="product-card" onclick="openModal('planner')">
+        <span class="pc-badge badge-popular">Popular</span>
+        <div class="pc-icon">📊</div>
+        <div class="pc-name">Annual Maintenance Planner</div>
+        <p class="pc-desc">A powerful Excel-based planner that schedules all your maintenance activities across 12 months — with auto-reminders, budget tracking, and contractor assignment columns.</p>
+        <div class="pc-includes">
+          <div class="pc-include">12-month visual maintenance calendar</div>
+          <div class="pc-include">Budget tracker per activity</div>
+          <div class="pc-include">Contractor assignment and tracking</div>
+          <div class="pc-include">Auto colour-coded status system</div>
+        </div>
+        <div class="pc-footer">
+          <div class="pc-price">
+            <div class="pc-amount">₦28,000 <span style="font-size:14px;font-weight:500;opacity:0.6;">≈ $20</span></div>
+            <div class="pc-note">One-time · Instant download</div>
+          </div>
+          <button class="pc-btn">Get Planner</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section class="section tips-section" id="tips">
+  <div class="section-inner">
+    <div class="section-label reveal">Pro Tips</div>
+    <h2 class="section-title reveal">What experienced<br/><em>facility managers</em> know.</h2>
+    <div class="tips-grid reveal reveal-d1">
+      <div class="tip-card"><div class="tip-num">01</div><div class="tip-body"><div class="tip-title">Document everything — good and bad</div><p class="tip-desc">A maintenance log that only records problems is useful. One that also records what was checked and found to be fine is invaluable — it gives you a baseline, protects you legally, and helps you spot trends before they become failures.</p></div></div>
+      <div class="tip-card"><div class="tip-num">02</div><div class="tip-body"><div class="tip-title">Build relationships with contractors before you need them</div><p class="tip-desc">When your elevator fails at 7am on a Monday, the person who gets fast service is the facility manager the contractor already knows. Vet and appoint your specialists while things are calm.</p></div></div>
+      <div class="tip-card"><div class="tip-num">03</div><div class="tip-body"><div class="tip-title">The cheapest maintenance is the preventive kind</div><p class="tip-desc">A ₦5,000 AC filter change prevents a ₦200,000 compressor replacement. A ₦3,000 drain flush prevents a ₦150,000 sewage emergency. Preventive maintenance pays back at 5–10× the cost of reactive repairs.</p></div></div>
+      <div class="tip-card"><div class="tip-num">04</div><div class="tip-body"><div class="tip-title">Assign, don't just plan</div><p class="tip-desc">A checklist with no named owner is just a wish list. Every maintenance task must have a specific person responsible and a specific deadline. "The team" is responsible for nothing.</p></div></div>
+      <div class="tip-card"><div class="tip-num">05</div><div class="tip-body"><div class="tip-title">Know the difference between a contractor and a handyman</div><p class="tip-desc">Handymen are excellent for minor repairs. For electrical installations, structural work, lifts, fire systems, and gas — always use a licensed specialist. Saving money on the wrong person is the most expensive mistake in facility management.</p></div></div>
+      <div class="tip-card"><div class="tip-num">06</div><div class="tip-body"><div class="tip-title">Inspect after every contractor visit</div><p class="tip-desc">Always walk the area after a contractor leaves — before they leave the premises. Confirm the work is done, test it if possible, and document the outcome. Snagging problems on the day costs nothing. Calling them back weeks later is a negotiation.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-inner" style="position:relative;">
+    <div class="section-label">Get Started Today</div>
+    <h2 class="section-title reveal" style="max-width:600px;margin:0 auto 16px;">Your building deserves<br/><em>proper maintenance.</em></h2>
+    <p class="cta-sub reveal">Start with the free guide above — or download the complete pack and give your team everything they need to keep your facility in perfect condition, every single day.</p>
+    <div class="cta-actions reveal">
+      <a href="#guide" class="btn-lime">Use the Free Guide</a>
+      <a href="https://selar.com/m/facilitypro" target="_blank" class="btn-outline-white">Buy on Selar</a>
+    </div>
+    <p class="cta-note">Free guide · No sign-up required · Paid packs: instant download, one-time payment</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq-section" id="faq">
+  <div class="section-inner">
+    <div class="section-label reveal">FAQ</div>
+    <h2 class="section-title reveal">Common questions, <em>answered.</em></h2>
+    <div class="faq-grid reveal reveal-d1">
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">Can I edit the checklists to match my facility? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Yes — every downloadable document is fully editable in Microsoft Word or Excel. You can add your organisation's name, logo, and modify any task or zone to match your specific building and equipment.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">How do I receive my download after purchase? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Immediately after payment via Paystack, you receive a download link by email. All files are delivered as a ZIP archive with a quick-start guide. Downloads are available instantly — no waiting.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">Is the free guide on this website different from the paid packs? <span class="faq-icon">+</span></div>
+        <div class="faq-a">The free guide lets you use interactive checklists online. The paid packs are professional downloadable documents — formatted Word and Excel files you can print, share with staff, customise with your branding, and file as official maintenance records.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">Can I use these documents for multiple buildings? <span class="faq-icon">+</span></div>
+        <div class="faq-a">The standard licence covers one organisation across all its sites. If you are a facilities management company deploying to multiple separate clients, contact us for a multi-client licence.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">Are these suitable for a small property or just large facilities? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Suitable for all sizes — from a single-floor office or small clinic to a large campus or industrial plant. The checklists are structured by zone and system, so you simply skip zones that don't apply to your building.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">Do you offer refunds? <span class="faq-icon">+</span></div>
+        <div class="faq-a">Due to the digital nature of the products, refunds are not available after download. If a product doesn't match its description, contact us and we'll resolve it. We recommend reviewing the free guide first to confirm this is what you need.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">What payment methods are accepted? <span class="faq-icon">+</span></div>
+        <div class="faq-a">All major Nigerian debit and credit cards, bank transfer, and USSD are accepted through Paystack. International cards (Visa, Mastercard) are also supported. Payment is secure and processed instantly.</div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-q">I manage a hospital — is this safe to use for critical systems? <span class="faq-icon">+</span></div>
+        <div class="faq-a">The hospital checklists cover life-safety systems including medical gas, emergency power, cold chain, and infection control. They are designed as a starting framework and should be reviewed by your biomedical and facilities teams to ensure compliance with your local health authority requirements.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="section-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-text">◆ Facility<span>Pro</span></div>
+        <p class="footer-tagline">The practical guide and documentation toolkit for facility managers across Africa and beyond.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Guide</div>
+        <ul class="footer-links">
+          <li><a href="#guide" onclick="smoothTo(event,'guide')">Maintenance Guide</a></li>
+          <li><a href="#frequency" onclick="smoothTo(event,'frequency')">Schedule Reference</a></li>
+          <li><a href="#warnings" onclick="smoothTo(event,'warnings')">Warning Signs</a></li>
+          <li><a href="#tips" onclick="smoothTo(event,'tips')">Pro Tips</a></li>
+          <li><a href="#faq" onclick="smoothTo(event,'faq')">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Downloads</div>
+        <ul class="footer-links">
+          <li><a href="https://selar.com/completefacilitymaintenancesystem" target="_blank">Complete Pack</a></li>
+          <li><a href="https://selar.com/masterfacilitymaintenancechecklistpack" target="_blank">Checklist Pack</a></li>
+          <li><a href="https://selar.com/facilitysopsprocedures" target="_blank">SOPs &amp; Procedures</a></li>
+          <li><a href="https://selar.com/m/facilitypro" target="_blank">Annual Planner</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:facilitypro@gmail.com">facilitypro@gmail.com</a></li>
+          <li><a href="https://wa.me/447424360269" target="_blank">WhatsApp Us</a></li>
+          <li><a href="#" onclick="openPolicyModal('terms');return false;">Terms of Use</a></li>
+          <li><a href="#" onclick="openPolicyModal('refund');return false;">Refund Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 FacilityPro. Built for facility managers who take their buildings seriously.</div>
+      <div class="footer-copy">Instant download · Secure checkout · One-time payment</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Product</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ── FACILITY TABS ──
+function switchFacility(type, btn) {
+  document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.guide-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('facility-' + type).classList.add('active');
+}
+
+// ── CHECKLIST ──
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  updateProgress(item.closest('.checklist'));
+}
+
+function updateProgress(list) {
+  const items = list.querySelectorAll('.cl-item');
+  const checked = list.querySelectorAll('.cl-item.checked');
+  const pct = Math.round((checked.length / items.length) * 100);
+  const id = list.id;
+  const el = document.getElementById(id + '-pct');
+  const bar = document.getElementById(id + '-bar');
+  if (el) el.textContent = pct + '%';
+  if (bar) bar.style.width = pct + '%';
+}
+
+// ── MODAL DATA ──
+const products = {
+  'complete-pack': {
+    title: 'Complete Facility Maintenance System',
+    badge: '★ Best Value', badgeClass: 'badge-best',
+    desc: 'The definitive documentation toolkit for facility managers. Whether you manage an office building, hospital, school, estate, or industrial facility — this pack gives you everything: SOPs, checklists, planners, trackers, and contractor templates. Download once, use for the lifetime of your facility.',
+    items: [
+      '20 Standard Operating Procedures covering all major building systems',
+      'Facility-specific maintenance checklists for 6 building types (30 sheets)',
+      'Daily, weekly, monthly, quarterly and annual frequency versions',
+      'Annual maintenance planner — 12-month Excel calendar with budget tracking',
+      'Issue escalation log with criticality classification',
+      'Contractor management templates — appointment, renewal, rate review',
+      'Staff inspection and training guide',
+      'All documents fully editable — Word, Excel, and PDF formats',
+      'Branding placeholders for your organisation\'s name and logo'
+    ],
+    price: '₦150,000 (~$107)', note: 'One-time payment · Instant download · Lifetime access'
+  },
+  'checklist-pack': {
+    title: 'Master Checklist Pack',
+    badge: 'Popular', badgeClass: 'badge-popular',
+    desc: 'Professional printable and digital checklists for all 6 facility types — designed to be handed to your maintenance team and used immediately. Each checklist covers every major system and zone, with frequency labels, sign-off columns, and date fields.',
+    items: [
+      'Checklists for 6 facility types: office, estate, hospital, school, industrial, retail',
+      '5 frequency versions per facility: daily, weekly, monthly, quarterly, annual',
+      '30 checklist sheets total',
+      'Printable A4 PDF format for physical signing',
+      'Editable Word format for digital completion',
+      'Sign-off column with name, date, and remarks',
+      'Colour-coded by frequency for fast identification'
+    ],
+    price: '₦35,000 (~$25)', note: 'One-time payment · Instant download'
+  },
+  'sop-pack': {
+    title: 'Facility SOPs & Procedures',
+    badge: 'New Release', badgeClass: 'badge-new',
+    desc: 'A suite of 20 professionally written Standard Operating Procedures covering every major facility system. Written in plain language so any staff member can follow them — no engineering degree required. Fully editable to match your facility\'s specific equipment and procedures.',
+    items: [
+      '20 SOPs covering: electrical, plumbing, HVAC, fire safety, structural, lifts, generators, drainage, pest control, waste management and more',
+      'Written in clear, step-by-step language',
+      'Fully editable Microsoft Word format',
+      'Document control register with version history',
+      'Approval signature fields for management sign-off',
+      'Risk level indicators per procedure',
+      'Emergency escalation contacts template'
+    ],
+    price: '₦65,000 (~$46)', note: 'One-time payment · Instant download'
+  },
+  'planner': {
+    title: 'Annual Maintenance Planner',
+    badge: 'Popular', badgeClass: 'badge-popular',
+    desc: 'A powerful Excel workbook that maps your entire year of maintenance activity — scheduled by month, assigned by contractor or staff member, and tracked by budget and completion status. Stop running maintenance reactively. Plan it.',
+    items: [
+      '12-month visual maintenance calendar (Jan–Dec)',
+      'All major systems pre-populated with recommended schedules',
+      'Contractor name and contact assignment per activity',
+      'Budget estimate and actual cost tracking per activity',
+      'Auto colour-coded completion status (planned / in progress / done / overdue)',
+      'Monthly summary dashboard with completion rate',
+      'Editable — add, remove, or modify any activity'
+    ],
+    price: '₦28,000 (~$20)', note: 'One-time payment · Instant download'
+  }
+};
+
+function openModal(id) {
+  const p = products[id];
+  if (!p) return;
+  document.getElementById('modalTitle').textContent = p.title;
+  const items = p.items.map(i => `<div class="modal-item"><span class="modal-item-check">✓</span>${i}</div>`).join('');
+  document.getElementById('modalBody').innerHTML = `
+    <span class="modal-badge ${p.badgeClass}" style="background:${p.badgeClass==='badge-best'?'var(--lime);color:var(--green)':p.badgeClass==='badge-new'?'var(--warning);color:#fff':'var(--cream-dark);color:var(--brown)'}">${p.badge}</span>
+    <p class="modal-desc">${p.desc}</p>
+    <div class="modal-section-title">What's Included</div>
+    <div class="modal-items">${items}</div>
+    <div class="modal-price-row">
+      <div>
+        <div class="modal-price-amount">${p.price}</div>
+        <div class="modal-price-note">${p.note}</div>
+      </div>
+    </div>
+    <button class="modal-buy-btn" onclick="handleBuy('${id}')">Purchase Now — ${p.price} →</button>
+    <p class="modal-secure">🔒 Secure checkout via Paystack · Instant download after payment</p>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+// ── PAYSTACK CONFIG ──
+// Replace placeholder URLs with your real Paystack payment page links
+// Create payment pages at: dashboard.paystack.com > Products > Payment Pages
+const PAYSTACK_LINKS = {
+  'complete-pack':  'https://selar.com/completefacilitymaintenancesystem',
+  'checklist-pack': 'https://selar.com/masterfacilitymaintenancechecklistpack',
+  'sop-pack':       'https://selar.com/facilitysopsprocedures',
+  'planner':        'https://selar.com/m/facilitypro',
+};
+
+function handleBuy(id) {
+  const link = PAYSTACK_LINKS[id];
+  // Show setup guide if no link or link is still a placeholder
+  if (!link) { showSetupGuide(id); return; }
+  window.open(link, '_blank');
+}
+
+function showSetupGuide(id) {
+  const prices = {
+    'complete-pack': '150,000',
+    'checklist-pack': '35,000',
+    'sop-pack': '65,000',
+    'planner': '28,000'
+  };
+  const names = {
+    'complete-pack': 'Complete Facility Maintenance System',
+    'checklist-pack': 'Master Checklist Pack',
+    'sop-pack': 'Facility SOPs & Procedures',
+    'planner': 'Annual Maintenance Planner'
+  };
+
+  document.getElementById('modalTitle').textContent = 'Activate Paystack Checkout';
+
+  const steps = [
+    ['1', 'Create your Paystack account', 'Go to dashboard.paystack.com, sign up as a business, and complete KYC verification with your CAC documents.'],
+    ['2', 'Create a Payment Page', 'In your Paystack dashboard: Products \u2192 Payment Pages \u2192 Create Page. Set the amount to \u20a6' + prices[id] + ' and name it "FacilityPro - ' + names[id] + '".'],
+    ['3', 'Paste your payment link', 'Copy the payment page link and replace the placeholder in the PAYSTACK_LINKS object in this file for the "' + id + '" product. Done.']
+  ];
+
+  const stepsHTML = steps.map(function(s) {
+    return '<div style="display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #e0d9ce;">' +
+      '<div style="width:32px;height:32px;border-radius:50%;background:#1a3a2a;color:#a8d94a;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;">' + s[0] + '</div>' +
+      '<div><div style="font-weight:700;color:#1a3a2a;margin-bottom:4px;">' + s[1] + '</div><div style="font-size:13px;color:#7a7a7a;">' + s[2] + '</div></div>' +
+      '</div>';
+  }).join('');
+
+  document.getElementById('modalBody').innerHTML =
+    '<div style="background:#f8f4ed;border-radius:12px;padding:20px;margin-bottom:24px;">' +
+      '<div style="font-size:12px;font-weight:700;color:#1a3a2a;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em;">Selected Product</div>' +
+      '<div style="font-size:17px;font-weight:700;color:#1a3a2a;margin-bottom:4px;">' + names[id] + '</div>' +
+      '<div style="font-size:24px;font-weight:800;color:#2d5a3d;">₦' + prices[id] + '</div>' +
+    '</div>' +
+    '<div style="font-size:14px;font-weight:700;color:#1a3a2a;margin-bottom:4px;">Connect Paystack in 3 steps</div>' +
+    '<div style="font-size:13px;color:#7a7a7a;margin-bottom:20px;">Free to set up · 2.5% fee on Nigerian cards · 1.5% + ₦100 on international cards</div>' +
+    stepsHTML +
+    '<a href="https://dashboard.paystack.com" target="_blank" style="display:block;margin-top:24px;padding:15px;background:#1a3a2a;color:#fff;text-align:center;border-radius:10px;font-weight:800;text-decoration:none;font-size:14px;">Open Paystack Dashboard →</a>' +
+    '<p style="text-align:center;font-size:11px;color:#7a7a7a;margin-top:12px;">Once your payment links are live, replace the placeholder URLs in the PAYSTACK_LINKS config at the top of the JS section.</p>';
+}
+
+// Escape key handled in policy section below
+
+// ── NAVIGATION HELPERS ──
+function smoothTo(e, id) {
+  e.preventDefault();
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollAndOpen(e, productId) {
+  e.preventDefault();
+  const el = document.getElementById('products');
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function() { openModal(productId); }, 600);
+  }
+}
+
+// ── FAQ TOGGLE ──
+function toggleFAQ(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(item => item.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+<!-- POLICY MODALS -->
+<div class="modal-overlay" id="policyOverlay" onclick="closePolicyOutside(event)" style="align-items:flex-start;padding-top:40px;">
+  <div class="modal" id="policyBox" style="max-width:720px;max-height:90vh;">
+    <div class="modal-header" style="position:sticky;top:0;z-index:2;border-radius:20px 20px 0 0;background:var(--white);">
+      <div class="modal-title" id="policyTitle">Policy</div>
+      <button class="modal-close" onclick="closePolicyModal()">&#x2715;</button>
+    </div>
+    <div class="modal-body" id="policyBody" style="padding:28px 36px 40px;"></div>
+  </div>
+</div>
+
+<script>
+
+// ── POLICY MODALS ──
+const policyContent = {
+  refund: {
+    title: 'Refund & Returns Policy',
+    body: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:16px;">Effective January 2026</div>
+
+      <h3 style="font-family:'Lora',serif;font-size:18px;color:var(--green);margin:0 0 12px;">Our Position on Refunds</h3>
+      <div style="background:#fff3e0;border-left:4px solid #e8853a;padding:16px;border-radius:0 8px 8px 0;margin-bottom:20px;font-size:13px;color:#4a4a4a;line-height:1.7;">
+        <strong style="color:#a04000;">Important:</strong> Once a digital product file has been downloaded or the download link accessed, the product has been delivered in full and no refund will be issued.
+      </div>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">No Refund After Download</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:12px;">Refunds will not be issued where the download link has been accessed, more than 48 hours have passed since purchase, or the request is based on change of mind after accessing the file.</p>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">When a Refund May Be Granted</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:8px;">We will consider a refund only if requested within 48 hours of purchase and before download, in these circumstances:</p>
+      <ul style="font-size:13px;color:var(--text-mid);line-height:1.9;padding-left:20px;margin-bottom:16px;">
+        <li>The file is corrupt or completely unreadable on standard software</li>
+        <li>The file delivered is materially different from the product description</li>
+        <li>The download link fails and we cannot resolve it within 24 hours</li>
+      </ul>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">How to Request a Refund</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:16px;">Email <a href="mailto:facilitypro@gmail.com" style="color:var(--green-light);">facilitypro@gmail.com</a> within 48 hours with your name, order number, and description of the issue. We respond within 24 hours on business days.</p>
+
+      <div style="background:#ffebee;border-left:4px solid #d94a4a;padding:16px;border-radius:0 8px 8px 0;margin-bottom:20px;font-size:13px;color:#4a4a4a;line-height:1.7;">
+        <strong style="color:#922b21;">Warning:</strong> Initiating a chargeback without first contacting us constitutes a breach of this policy. We will contest all chargebacks with purchase records, download logs, and IP verification.
+      </div>
+
+      <p style="font-size:12px;color:var(--text-light);line-height:1.6;">The full Refund Policy document is available as a download. Last updated: January 2026.</p>
+    `
+  },
+  terms: {
+    title: 'Terms of Use & Licence Agreement',
+    body: `
+      <div style="font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--green-light);margin-bottom:16px;">Effective January 2026</div>
+
+      <h3 style="font-family:'Lora',serif;font-size:18px;color:var(--green);margin:0 0 12px;">Licence Granted</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:12px;">Upon payment, FacilityPro grants you a non-exclusive, non-transferable, perpetual licence for use within a single organisation. You may:</p>
+      <ul style="font-size:13px;color:var(--text-mid);line-height:1.9;padding-left:20px;margin-bottom:16px;">
+        <li>Download, store, and use the files on devices your organisation controls</li>
+        <li>Customise and edit documents with your organisation&#39;s branding</li>
+        <li>Print and distribute internally to staff within your organisation</li>
+        <li>Use as working tools for day-to-day facility management</li>
+      </ul>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">What is NOT Permitted</h3>
+      <div style="background:#ffebee;border-left:4px solid #d94a4a;padding:16px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:13px;color:#4a4a4a;line-height:1.7;">
+        <strong style="color:#922b21;">Strictly prohibited:</strong> Reselling, redistributing, or sharing the files publicly. Using documents as a basis for a competing product. Deploying to multiple separate organisations under one licence.
+      </div>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">Intellectual Property</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:16px;">All FacilityPro content is protected under applicable copyright law. Purchase grants a licence to use — it does not transfer ownership of the intellectual property.</p>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">Professional Use Disclaimer</h3>
+      <div style="background:#fff3e0;border-left:4px solid #e8853a;padding:16px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:13px;color:#4a4a4a;line-height:1.7;">
+        <strong style="color:#a04000;">Important:</strong> FacilityPro products are templates and reference tools — not a substitute for qualified engineering advice or regulatory compliance assessment. Documents must be reviewed and adapted for your specific facility and jurisdiction.
+      </div>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">Limitation of Liability</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:16px;">FacilityPro&#39;s total liability shall not exceed the purchase price paid. We are not liable for indirect, consequential, or special damages arising from product use.</p>
+
+      <h3 style="font-family:'Lora',serif;font-size:16px;color:var(--green);margin:20px 0 10px;">Governing Law</h3>
+      <p style="font-size:13px;color:var(--text-mid);line-height:1.75;margin-bottom:16px;">These Terms are governed by the laws of the Federal Republic of Nigeria, with supplementary reference to English law for international buyers.</p>
+
+      <p style="font-size:12px;color:var(--text-light);line-height:1.6;margin-top:8px;">Contact: <a href="mailto:facilitypro@gmail.com" style="color:var(--green-light);">facilitypro@gmail.com</a> &nbsp;|&nbsp; WhatsApp: +44 7424 360269 &nbsp;|&nbsp; Last updated: January 2026.</p>
+    `
+  }
+};
+
+function openPolicyModal(type) {
+  const p = policyContent[type];
+  if (!p) return;
+  document.getElementById('policyTitle').textContent = p.title;
+  document.getElementById('policyBody').innerHTML = p.body;
+  document.getElementById('policyOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePolicyModal() {
+  document.getElementById('policyOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closePolicyOutside(e) {
+  if (e.target === document.getElementById('policyOverlay')) closePolicyModal();
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    closePolicyModal();
+    closeModal();
+  }
+});
+
+</script>
+</body>
+</html>
